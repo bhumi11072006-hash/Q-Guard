@@ -18,6 +18,11 @@ const isProduction = process.env.NODE_ENV === "production";
 // Trust reverse proxy headers (Render, Railway, Fly, Cloudflare, etc.) for HTTPS & client IP
 app.set("trust proxy", 1);
 
+function normalizeOrigin(value) {
+    if (!value || typeof value !== "string") return "";
+    return value.trim().replace(/\/+$/, "").toLowerCase();
+}
+
 const allowedOrigins = new Set();
 if (!isProduction) {
     [
@@ -30,41 +35,62 @@ if (!isProduction) {
     ].forEach((o) => allowedOrigins.add(o));
 }
 
-if (process.env.FRONTEND_URL) {
-    process.env.FRONTEND_URL.split(",")
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .forEach((o) => allowedOrigins.add(o));
+[process.env.FRONTEND_URL, process.env.CORS_ORIGINS, process.env.RENDER_EXTERNAL_URL]
+    .filter(Boolean)
+    .forEach((raw) => {
+        raw.split(",")
+            .map(normalizeOrigin)
+            .filter(Boolean)
+            .forEach((o) => allowedOrigins.add(o));
+    });
+
+function isOriginAllowed(req, origin) {
+    if (!origin) return true;
+    const normalized = normalizeOrigin(origin);
+    if (!normalized) return false;
+
+    if (allowedOrigins.has(normalized)) {
+        return true;
+    }
+
+    // Always allow same-origin browser requests (including module scripts & credentials behind reverse proxies)
+    const forwardedProto = String(req.headers["x-forwarded-proto"] || req.protocol || "http")
+        .split(",")[0]
+        .trim()
+        .toLowerCase();
+    const forwardedHost = String(req.headers["x-forwarded-host"] || req.get("host") || "")
+        .split(",")[0]
+        .trim()
+        .toLowerCase();
+
+    if (forwardedHost) {
+        if (normalized === `${forwardedProto}://${forwardedHost}` || normalized === `https://${forwardedHost}`) {
+            return true;
+        }
+        if (!isProduction && normalized === `http://${forwardedHost}`) {
+            return true;
+        }
+    }
+
+    if (!isProduction && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(normalized)) {
+        return true;
+    }
+
+    return false;
 }
 
-if (process.env.CORS_ORIGINS) {
-    process.env.CORS_ORIGINS.split(",")
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .forEach((o) => allowedOrigins.add(o));
-}
+const apiCors = cors((req, callback) => {
+    const origin = req.headers.origin;
+    if (isOriginAllowed(req, origin)) {
+        return callback(null, { origin: true, credentials: true });
+    }
+    return callback(new Error("CORS origin not allowed"));
+});
 
 app.use(securityHeaders);
-
-app.use(cors({
-    credentials: true,
-    origin: (origin, callback) => {
-        if (!origin) {
-            return callback(null, true);
-        }
-        if (allowedOrigins.has(origin)) {
-            return callback(null, true);
-        }
-        if (!isProduction && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
-            return callback(null, true);
-        }
-        return callback(new Error("CORS origin not allowed"));
-    }
-}));
-
 app.use(express.json({ limit: "2mb" }));
 
-// Handle malformed JSON & CORS errors cleanly without leaking stack traces
+// Handle malformed JSON payloads cleanly without leaking stack traces
 app.use((err, req, res, next) => {
     if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
         return res.status(400).json({
@@ -72,6 +98,19 @@ app.use((err, req, res, next) => {
             message: "Invalid JSON payload."
         });
     }
+    return next(err);
+});
+
+// Serve static frontend files cleanly without API CORS restrictions blocking ES modules
+app.use(express.static(frontendDir, {
+    maxAge: isProduction ? "1h" : 0
+}));
+
+// Mount all API routes with origin-aware CORS protection
+app.use("/api", apiCors, apiRoutes);
+
+// Handle CORS errors cleanly on /api
+app.use("/api", (err, req, res, next) => {
     if (err && err.message === "CORS origin not allowed") {
         return res.status(403).json({
             success: false,
@@ -80,14 +119,6 @@ app.use((err, req, res, next) => {
     }
     return next(err);
 });
-
-// Mount all API routes
-app.use("/api", apiRoutes);
-
-// Serve static frontend files
-app.use(express.static(frontendDir, {
-    maxAge: isProduction ? "1h" : 0
-}));
 
 // Unknown API routes return JSON 404
 app.use("/api", (req, res) => {

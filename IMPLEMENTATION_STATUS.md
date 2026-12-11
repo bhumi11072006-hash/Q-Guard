@@ -1,7 +1,16 @@
 # Q-Guard Implementation Status
 
 **Last Updated:** 2026-12-11
-**Current Stage:** Code Complete & Locally Verified E2E; Ready for GitHub Push & Cloud Provider Authorization
+**Current Stage:** Production CORS Fix Verified & Pushed to `main` for Render Redeploy
+
+## Production CORS & Static Asset Fix (Render `https://q-guard-3wgr.onrender.com`)
+
+- **Root Cause:** `app.use(cors(...))` in `backend/server.js` was mounted globally before `express.static(frontendDir)` and rejected same-origin requests carrying an `Origin` header (such as `<script type="module" src="js/app.js">` and `fetch(..., { credentials: "include" })`) whenever `FRONTEND_URL` was unset (`403 Forbidden: Origin not allowed by CORS policy`), preventing `js/app.js` from loading and leaving the UI stuck on `"Checking connection..."` with non-responsive buttons.
+- **Fix:**
+  - Mounted `express.static` before `/api` CORS so frontend modules/assets are never blocked by API CORS.
+  - Updated `/api` CORS delegate in `backend/server.js` to allow same-origin requests (`x-forwarded-host` / `host` + `x-forwarded-proto`), `RENDER_EXTERNAL_URL`, and configured `FRONTEND_URL` / `CORS_ORIGINS`, while still blocking unauthorized third-party origins with `403`.
+  - Hardened `x-forwarded-proto` parsing in `backend/middleware/sessionAuth.js` and increased initial health/auth/settings probe timeouts in `frontend/js/app.js` from 4s to 12s for Render cold starts.
+  - Added production proxy CORS tests in `backend/tests/api.test.js` (`15/15` Node tests passing).
 
 ---
 

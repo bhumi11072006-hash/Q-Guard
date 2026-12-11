@@ -66,7 +66,7 @@ class QGuardApp {
 
     async _loadAuthStatus() {
         try {
-            const res = await apiRequest("/auth/me", { timeoutMs: 4000 });
+            const res = await apiRequest("/auth/me", { timeoutMs: 12000 });
             this._applyAuthState(res);
         } catch {
             // ignore offline auth probe
@@ -92,7 +92,7 @@ class QGuardApp {
 
     async _loadAndApplyInitialSettings() {
         try {
-            const res = await apiRequest("/settings", { timeoutMs: 4000 });
+            const res = await apiRequest("/settings", { timeoutMs: 12000 });
             if (res?.settings) {
                 this.settings = { ...this.settings, ...res.settings };
                 if (res.settings.theme && !localStorage.getItem("qguard-theme")) {
@@ -292,7 +292,7 @@ class QGuardApp {
         const indicators = document.querySelectorAll(".status-indicator");
 
         try {
-            const health = await apiRequest("/health", { timeoutMs: 4000 });
+            const health = await apiRequest("/health", { timeoutMs: 12000 });
             const engineOk = health.quantumEngine?.status === "online";
             const dbOk = health.database === "connected";
 
@@ -306,16 +306,22 @@ class QGuardApp {
             });
 
             if (connText) {
-                connText.textContent = engineOk ? "Engine & API Online" : "API Online · Engine Offline";
+                if (!dbOk) connText.textContent = "API Online · DB Error";
+                else connText.textContent = engineOk ? "Engine & API Online" : "API Online · Engine Offline";
             }
             if (sysStatus) {
-                sysStatus.textContent = engineOk ? "All Systems Online" : "Python Engine Offline";
+                if (!dbOk) sysStatus.textContent = "Database Error";
+                else sysStatus.textContent = engineOk ? "All Systems Online" : "Python Engine Offline";
             }
             if (sysDesc) {
                 const dbLabel = health.databaseType === "postgres" ? "PostgreSQL" : "SQLite";
-                sysDesc.textContent = engineOk
-                    ? `Qiskit ${health.quantumEngine?.qiskitVersion || ""} · ${dbLabel} OK`
-                    : "Quantum Engine offline";
+                if (!dbOk) {
+                    sysDesc.textContent = `${dbLabel} connection unavailable`;
+                } else {
+                    sysDesc.textContent = engineOk
+                        ? `Qiskit ${health.quantumEngine?.qiskitVersion || ""} · ${dbLabel} OK`
+                        : "Quantum Engine offline";
+                }
             }
         } catch (err) {
             indicators.forEach((ind) => {

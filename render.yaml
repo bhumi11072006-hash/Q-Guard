@@ -14,8 +14,6 @@ services:
         fromDatabase:
           name: q-guard-db
           property: connectionString
-      - key: FRONTEND_URL
-        sync: false
       - key: RATE_LIMIT_API_MAX
         value: "240"
       - key: RATE_LIMIT_SIM_MAX

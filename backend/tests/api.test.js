@@ -406,3 +406,56 @@ test("Security headers are present and rate limiter returns 429 when limit excee
     assert.equal(nextCount, 2);
     assert.equal(statusCode, 429);
 });
+
+test("Production mode allows same-origin module scripts and API requests, rejects third-party CORS", async () => {
+    const prevNodeEnv = process.env.NODE_ENV;
+    const prevFrontend = process.env.FRONTEND_URL;
+    process.env.NODE_ENV = "production";
+    delete process.env.FRONTEND_URL;
+
+    delete require.cache[require.resolve("../server")];
+    const prodApp = require("../server");
+    const prodServer = http.createServer(prodApp);
+    await new Promise((resolve) => prodServer.listen(0, "127.0.0.1", resolve));
+    const port = prodServer.address().port;
+    const prodUrl = `http://127.0.0.1:${port}`;
+
+    try {
+        // Static ES module script with Origin header must return 200 (never blocked by API CORS)
+        const jsRes = await fetch(`${prodUrl}/js/app.js`, {
+            headers: {
+                Origin: "https://q-guard-3wgr.onrender.com",
+                "X-Forwarded-Host": "q-guard-3wgr.onrender.com",
+                "X-Forwarded-Proto": "https"
+            }
+        });
+        assert.equal(jsRes.status, 200);
+
+        // Same-origin API request behind Render proxy must return 200 with CORS credentials
+        const apiSameRes = await fetch(`${prodUrl}/api/health`, {
+            headers: {
+                Origin: "https://q-guard-3wgr.onrender.com",
+                "X-Forwarded-Host": "q-guard-3wgr.onrender.com",
+                "X-Forwarded-Proto": "https"
+            }
+        });
+        assert.equal(apiSameRes.status, 200);
+        assert.equal(apiSameRes.headers.get("access-control-allow-origin"), "https://q-guard-3wgr.onrender.com");
+        assert.equal(apiSameRes.headers.get("access-control-allow-credentials"), "true");
+
+        // Unauthorized third-party origin on /api must return 403
+        const apiEvilRes = await fetch(`${prodUrl}/api/health`, {
+            headers: {
+                Origin: "https://evil.example.com",
+                "X-Forwarded-Host": "q-guard-3wgr.onrender.com",
+                "X-Forwarded-Proto": "https"
+            }
+        });
+        assert.equal(apiEvilRes.status, 403);
+    } finally {
+        await new Promise((resolve) => prodServer.close(resolve));
+        process.env.NODE_ENV = prevNodeEnv;
+        if (prevFrontend !== undefined) process.env.FRONTEND_URL = prevFrontend;
+        delete require.cache[require.resolve("../server")];
+    }
+});

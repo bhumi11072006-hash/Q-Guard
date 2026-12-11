@@ -83,7 +83,11 @@ function parseCookies(cookieHeader) {
 
 function setSessionCookie(req, res, payload) {
     const token = signToken(payload);
-    const isHttps = req.secure || req.headers["x-forwarded-proto"] === "https";
+    const forwardedProto = String(req.headers["x-forwarded-proto"] || "")
+        .split(",")[0]
+        .trim()
+        .toLowerCase();
+    const isHttps = req.secure || forwardedProto === "https";
     const sameSite = isHttps && process.env.CROSS_SITE_COOKIES === "true" ? "None" : "Lax";
     const parts = [
         `${COOKIE_NAME}=${encodeURIComponent(token)}`,
