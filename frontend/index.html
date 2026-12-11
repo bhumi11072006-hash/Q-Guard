@@ -1,21 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d1b">
-    <meta name="description" content="Q-Guard Quantum Error Detection and Recovery Simulator">
-    <title>Q-Guard | Quantum Error Simulator</title>
+    <meta name="description" content="Q-Guard — Quantum Computing Simulation, Visualization, and Reliability Analysis Platform">
+    <title>Q-Guard | Quantum Simulation & Reliability Platform</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
 
 <div class="background-glow glow-one"></div>
@@ -24,83 +21,65 @@
 <div class="app-container">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-
+    <aside class="sidebar" id="sidebar" aria-label="Main Navigation">
         <div class="brand">
             <div class="brand-logo">Q</div>
             <div class="brand-info">
                 <h2>Q-Guard</h2>
-                <p>QUANTUM LAB</p>
+                <p>QUANTUM PLATFORM v2.0</p>
             </div>
-            <button class="sidebar-close" id="sidebarClose">×</button>
+            <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">×</button>
         </div>
 
         <div class="sidebar-content">
-
             <div class="nav-section">
-                <p class="nav-heading">WORKSPACE</p>
-
+                <p class="nav-heading">EXPERIMENTATION</p>
                 <nav class="navigation">
-                    <a href="#dashboard" class="nav-link active" data-page="dashboard">
-                        <span class="nav-icon">▦</span> Dashboard
-                    </a>
-
-                    <a href="#simulator" class="nav-link" data-page="simulator">
-                        <span class="nav-icon">⚛</span> Simulator
-                    </a>
-
-                    <a href="#analytics" class="nav-link" data-page="analytics">
-                        <span class="nav-icon">▥</span> Analytics
-                    </a>
-
-                    <a href="#history" class="nav-link" data-page="history">
-                        <span class="nav-icon">◷</span> Simulation History
-                    </a>
+                    <a href="#dashboard" class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> Dashboard</a>
+                    <a href="#circuit-studio" class="nav-link" data-page="circuit-studio"><span class="nav-icon">⊞</span> Circuit Studio</a>
+                    <a href="#visualizer" class="nav-link" data-page="visualizer"><span class="nav-icon">◎</span> State Visualizer</a>
+                    <a href="#playground" class="nav-link" data-page="playground"><span class="nav-icon">▶</span> Playground</a>
                 </nav>
             </div>
 
             <div class="nav-section">
-                <p class="nav-heading">RESOURCES</p>
+                <p class="nav-heading">RELIABILITY &amp; QEC</p>
                 <nav class="navigation">
-                    <a href="#learning" class="nav-link" data-page="learning">
-                        <span class="nav-icon">✧</span> Learning Center
-                    </a>
-                    <a href="#about" class="nav-link" data-page="about">
-                        <span class="nav-icon">ⓘ</span> About Q-Guard
-                    </a>
+                    <a href="#noise-analyzer" class="nav-link" data-page="noise-analyzer"><span class="nav-icon">⚡</span> Noise Analyzer</a>
+                    <a href="#qec-lab" class="nav-link" data-page="qec-lab"><span class="nav-icon">⚛</span> Error Correction Lab</a>
+                    <a href="#reliability" class="nav-link" data-page="reliability"><span class="nav-icon">▥</span> Reliability Analyzer</a>
+                    <a href="#resources" class="nav-link" data-page="resources"><span class="nav-icon">⚙</span> Resource Analyzer</a>
                 </nav>
             </div>
 
+            <div class="nav-section">
+                <p class="nav-heading">RECORDS &amp; KNOWLEDGE</p>
+                <nav class="navigation">
+                    <a href="#history" class="nav-link" data-page="history"><span class="nav-icon">◷</span> Experiment History</a>
+                    <a href="#comparison" class="nav-link" data-page="comparison"><span class="nav-icon">⇄</span> Comparison</a>
+                    <a href="#learning" class="nav-link" data-page="learning"><span class="nav-icon">✧</span> Learning Hub</a>
+                    <a href="#settings" class="nav-link" data-page="settings"><span class="nav-icon">☰</span> Settings &amp; Status</a>
+                </nav>
+            </div>
         </div>
 
         <div class="sidebar-bottom">
             <div class="system-card">
                 <div class="system-card-top">
-                    <span class="status-indicator"></span>
+                    <span class="status-indicator" aria-hidden="true"></span>
                     System Status
                 </div>
                 <h4 id="systemStatus">Checking connection...</h4>
-                <p id="systemDescription">Connecting to simulation engine</p>
-            </div>
-
-            <div class="sidebar-user">
-                <div class="user-avatar">Q</div>
-                <div class="user-info">
-                    <h4>Quantum Workspace</h4>
-                    <p>Research Environment</p>
-                </div>
+                <p id="systemDescription">Probing backend &amp; Qiskit engine</p>
             </div>
         </div>
-
     </aside>
-
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
-
         <header class="topbar">
             <div class="topbar-left">
-                <button class="menu-toggle" id="menuToggle">☰</button>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">☰</button>
                 <div class="breadcrumb">
                     <span>Q-Guard</span>
                     <span>/</span>
@@ -109,51 +88,44 @@
             </div>
 
             <div class="topbar-right">
-                <div class="connection-status">
-                    <span class="status-indicator"></span>
-                    <span id="connectionText">Connecting</span>
+                <div class="connection-status" role="status" aria-live="polite">
+                    <span class="status-indicator" aria-hidden="true"></span>
+                    <span id="connectionText">Checking...</span>
                 </div>
-                <button class="icon-button" id="themeToggle">☾</button>
-                <div class="topbar-avatar">Q</div>
+                <button type="button" class="mini-btn" id="accountBtn" title="Manage workspace or optional account">Guest Workspace</button>
+                <button type="button" class="icon-button" id="themeToggle" aria-label="Toggle dark or light theme" title="Toggle theme">☾</button>
+                <div class="topbar-avatar" aria-hidden="true">Q</div>
             </div>
         </header>
 
-
         <div class="page-content">
 
-            <!-- DASHBOARD -->
+            <!-- 1. DASHBOARD -->
             <section class="page-section active" id="dashboard">
-
                 <div class="page-heading">
                     <div>
-                        <p class="eyebrow">QUANTUM COMPUTING ENVIRONMENT</p>
-                        <h1>Dashboard <span>✧</span></h1>
-                        <p class="page-description">
-                            Monitor quantum simulations, detect errors and explore recovery performance.
-                        </p>
+                        <p class="eyebrow">QUANTUM LABORATORY OVERVIEW</p>
+                        <h1>Q-Guard Dashboard</h1>
+                        <p class="page-description">Build quantum circuits, visualize 3D states, analyze noise channels, and evaluate error correction reliability.</p>
                     </div>
-                    <button class="primary-button" data-navigate="simulator">
-                        ＋ New Simulation
-                    </button>
+                    <div class="header-actions">
+                        <button type="button" class="primary-button" data-navigate="circuit-studio">＋ Open Circuit Studio</button>
+                        <button type="button" class="secondary-button" data-navigate="qec-lab">⚛ QEC Lab</button>
+                    </div>
                 </div>
 
                 <div class="welcome-banner">
                     <div class="welcome-content">
-                        <div class="welcome-tag">
-                            <span class="welcome-tag-dot"></span>
-                            QUANTUM ERROR CORRECTION
+                        <div class="welcome-tag"><span class="welcome-tag-dot"></span> END-TO-END QUANTUM WORKFLOW</div>
+                        <h2>Experiment, Visualize &amp; Protect Quantum Information.</h2>
+                        <p>Design multi-qubit circuits, inspect Bloch spheres, inject realistic Kraus noise, run 3-qubit &amp; 9-qubit error correction, and track persistent reliability analytics in SQLite.</p>
+                        <div class="banner-actions">
+                            <button type="button" class="banner-button" data-navigate="circuit-studio">Build Circuit →</button>
+                            <button type="button" class="banner-button secondary" data-navigate="playground">Guided Playground</button>
+                            <button type="button" class="banner-button secondary" data-navigate="learning">Learning Hub</button>
                         </div>
-                        <h2>Protecting Quantum Information.</h2>
-                        <p>
-                            Simulate quantum errors, analyze error syndromes and
-                            evaluate recovery performance in one workspace.
-                        </p>
-                        <button class="banner-button" data-navigate="simulator">
-                            Launch Simulator →
-                        </button>
                     </div>
-
-                    <div class="welcome-visual">
+                    <div class="welcome-visual" aria-hidden="true">
                         <div class="quantum-ring ring-one"></div>
                         <div class="quantum-ring ring-two"></div>
                         <div class="quantum-ring ring-three"></div>
@@ -161,520 +133,951 @@
                     </div>
                 </div>
 
-                <div class="section-title-row">
-                    <div>
-                        <p class="eyebrow">OVERVIEW</p>
-                        <h2>Simulation Statistics</h2>
-                    </div>
-                    <span class="updated-label">Live data</span>
-                </div>
-
                 <div class="stats-grid">
-
                     <div class="stat-card">
-                        <div class="stat-top">
-                            <div class="stat-icon purple-icon">⚛</div>
-                            <span class="stat-label">TOTAL SIMULATIONS</span>
-                        </div>
+                        <div class="stat-top"><div class="stat-icon purple-icon">⚛</div><span class="stat-label">TOTAL EXPERIMENTS</span></div>
                         <h2 id="totalSimulations">0</h2>
-                        <p>Recorded experiments</p>
+                        <p>Saved in SQLite</p>
                     </div>
-
                     <div class="stat-card">
-                        <div class="stat-top">
-                            <div class="stat-icon blue-icon">◈</div>
-                            <span class="stat-label">AVERAGE FIDELITY</span>
-                        </div>
-                        <h2 id="averageFidelity">--</h2>
-                        <p>Quantum state accuracy</p>
+                        <div class="stat-top"><div class="stat-icon blue-icon">◈</div><span class="stat-label">AVERAGE FIDELITY</span></div>
+                        <h2 id="averageFidelity">N/A</h2>
+                        <p>Mean over noisy &amp; QEC runs</p>
                     </div>
-
                     <div class="stat-card">
-                        <div class="stat-top">
-                            <div class="stat-icon green-icon">✓</div>
-                            <span class="stat-label">RECOVERY SUCCESS</span>
-                        </div>
-                        <h2 id="recoveryRate">--</h2>
-                        <p>Error correction efficiency</p>
+                        <div class="stat-top"><div class="stat-icon green-icon">✓</div><span class="stat-label">QEC RECOVERY RATE</span></div>
+                        <h2 id="recoveryRate">N/A</h2>
+                        <p>Recoveries / syndrome attempts</p>
                     </div>
-
                     <div class="stat-card">
-                        <div class="stat-top">
-                            <div class="stat-icon orange-icon">⌁</div>
-                            <span class="stat-label">LOGICAL ERROR RATE</span>
-                        </div>
-                        <h2 id="logicalErrorRate">--</h2>
-                        <p>Logical error probability</p>
+                        <div class="stat-top"><div class="stat-icon orange-icon">⌁</div><span class="stat-label">LOGICAL ERROR RATE</span></div>
+                        <h2 id="logicalErrorRate">N/A</h2>
+                        <p>Mean logical error (QEC runs)</p>
                     </div>
-
                 </div>
 
                 <div class="dashboard-grid">
                     <div class="panel chart-panel">
                         <div class="panel-heading">
-                            <div>
-                                <h3>Simulation Performance</h3>
-                                <p>Historical fidelity and recovery metrics</p>
-                            </div>
-                            <span class="panel-badge">ANALYTICS</span>
+                            <div><h3>Recent Fidelity Trend</h3><p>Chronological fidelity across latest experiments</p></div>
+                            <span class="panel-badge">LIVE SQLITE</span>
                         </div>
-                        <div class="chart-container">
-                            <canvas id="dashboardChart"></canvas>
-                        </div>
-                        <div id="dashboardChartEmpty" class="chart-empty">
-                            Run simulations to view performance data.
-                        </div>
+                        <div class="chart-container"><canvas id="dashboardChart"></canvas></div>
+                        <div id="dashboardChartEmpty" class="chart-empty">Run any circuit, noise analysis, or QEC simulation to view live trends.</div>
                     </div>
 
                     <div class="panel activity-panel">
                         <div class="panel-heading">
-                            <div>
-                                <h3>Recent Activity</h3>
-                                <p>Your latest experiments</p>
-                            </div>
-                            <button class="text-button" data-navigate="history">View all →</button>
+                            <div><h3>Recent Activity</h3><p>Latest saved experiments</p></div>
+                            <button type="button" class="text-button" data-navigate="history">View all →</button>
                         </div>
-                        <div id="recentActivity" class="activity-list">
-                            <div class="empty-state">No recent simulations yet.</div>
+                        <div id="recentActivity" class="activity-list"><div class="empty-state">No experiments recorded yet.</div></div>
+                    </div>
+                </div>
+
+                <div class="panel quick-links-panel">
+                    <div class="panel-heading"><div><h3>Quick Learning &amp; Workflow Shortcuts</h3><p>Jump straight into core modules</p></div></div>
+                    <div class="quick-links-grid">
+                        <button type="button" class="quick-tile" data-navigate="visualizer"><strong>◎ 3D Bloch Sphere</strong><span>Explore |0⟩, |1⟩, |+⟩, |-⟩ &amp; live gates</span></button>
+                        <button type="button" class="quick-tile" data-navigate="noise-analyzer"><strong>⚡ 6 Noise Channels</strong><span>Bit/Phase Flip, Depolarizing, T1/T2</span></button>
+                        <button type="button" class="quick-tile" data-navigate="comparison"><strong>⇄ Smart Comparison</strong><span>Diff circuits, noise &amp; fidelity</span></button>
+                        <button type="button" class="quick-tile" data-navigate="learning"><strong>✧ 20 Quantum Topics</strong><span>Math, analogies &amp; interactive glossary</span></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. CIRCUIT STUDIO -->
+            <section class="page-section" id="circuit-studio">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">FEATURE 1 · INTERACTIVE CIRCUIT BUILDER</p>
+                        <h1>Quantum Circuit Studio</h1>
+                        <p class="page-description">Construct 1–5 qubit circuits, compute exact statevectors &amp; shot measurements, and export OpenQASM 2.0.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button type="button" class="secondary-button" id="studioImportQasmBtn">Import QASM</button>
+                        <button type="button" class="secondary-button" id="studioExportQasmBtn">Export QASM</button>
+                        <button type="button" class="secondary-button" id="studioExportJsonBtn">Export JSON</button>
+                    </div>
+                </div>
+
+                <div class="panel studio-toolbar">
+                    <div class="toolbar-group">
+                        <label for="studioQubitCount">Qubits</label>
+                        <select id="studioQubitCount">
+                            <option value="1">1 Qubit</option>
+                            <option value="2" selected>2 Qubits</option>
+                            <option value="3">3 Qubits</option>
+                            <option value="4">4 Qubits</option>
+                            <option value="5">5 Qubits</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-group">
+                        <label for="studioShots">Shots</label>
+                        <select id="studioShots">
+                            <option value="256">256</option>
+                            <option value="1024" selected>1024</option>
+                            <option value="4096">4096</option>
+                            <option value="8192">8192</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-group">
+                        <label for="studioPresetSelect">Presets</label>
+                        <select id="studioPresetSelect">
+                            <option value="">Choose Preset...</option>
+                            <option value="superposition">Superposition |+⟩ (1Q)</option>
+                            <option value="bell">Bell State |Φ+⟩ (2Q)</option>
+                            <option value="ghz">3-Qubit GHZ (3Q)</option>
+                            <option value="teleportation">Quantum Teleportation (3Q)</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-group">
+                        <label for="studioLoadCircuitSelect">Saved</label>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            <select id="studioLoadCircuitSelect"><option value="">Load Saved Circuit...</option></select>
+                            <button type="button" class="mini-btn danger" id="studioDeleteCircuitBtn" title="Delete selected saved circuit" hidden>Delete</button>
+                        </div>
+                    </div>
+                    <div class="toolbar-actions">
+                        <button type="button" class="secondary-button" id="studioUndoBtn" title="Undo last edit">↶ Undo</button>
+                        <button type="button" class="secondary-button" id="studioRedoBtn" title="Redo undone edit">↷ Redo</button>
+                        <button type="button" class="secondary-button" id="studioMoveModeBtn" title="Toggle gate move/reorder mode">⇄ Reorder</button>
+                        <button type="button" class="secondary-button" id="studioAddColBtn">+ Col</button>
+                        <button type="button" class="secondary-button" id="studioClearBtn">Clear</button>
+                        <button type="button" class="secondary-button" id="studioResetBtn">Reset</button>
+                        <button type="button" class="secondary-button" id="studioSaveCircuitBtn">Save</button>
+                        <button type="button" class="primary-button" id="studioRunBtn">⚛ Run Circuit</button>
+                    </div>
+                </div>
+
+                <div class="panel gate-palette-panel">
+                    <div class="gate-palette">
+                        <span class="palette-label">Single-Qubit:</span>
+                        <button type="button" class="gate-btn" data-studio-gate="i">I</button>
+                        <button type="button" class="gate-btn" data-studio-gate="x">X</button>
+                        <button type="button" class="gate-btn" data-studio-gate="y">Y</button>
+                        <button type="button" class="gate-btn" data-studio-gate="z">Z</button>
+                        <button type="button" class="gate-btn active" data-studio-gate="h">H</button>
+                        <button type="button" class="gate-btn" data-studio-gate="s">S</button>
+                        <button type="button" class="gate-btn" data-studio-gate="t">T</button>
+                        <button type="button" class="gate-btn" data-studio-gate="rx">RX(θ)</button>
+                        <button type="button" class="gate-btn" data-studio-gate="ry">RY(θ)</button>
+                        <button type="button" class="gate-btn" data-studio-gate="rz">RZ(θ)</button>
+                        <span class="palette-label">Two-Qubit:</span>
+                        <button type="button" class="gate-btn two-q" data-studio-gate="cx">CNOT</button>
+                        <button type="button" class="gate-btn two-q" data-studio-gate="cz">CZ</button>
+                        <button type="button" class="gate-btn two-q" data-studio-gate="swap">SWAP</button>
+                    </div>
+                    <div class="palette-meta">
+                        <div id="studioAngleWrap" hidden>
+                            <label for="studioAngle">Angle θ (rad):</label>
+                            <input type="number" id="studioAngle" step="0.05" value="1.5708">
+                            <button type="button" class="mini-btn" data-angle-preset="0.7854">π/4</button>
+                            <button type="button" class="mini-btn" data-angle-preset="1.5708">π/2</button>
+                            <button type="button" class="mini-btn" data-angle-preset="3.1416">π</button>
+                            <button type="button" class="mini-btn" data-angle-preset="-1.5708">-π/2</button>
+                        </div>
+                        <p id="studioGateHint" class="muted-note">Selected H: click any wire cell to place gate, drag a gate (or enable Reorder) to move it, or click an existing gate to remove it.</p>
+                    </div>
+                </div>
+
+                <div class="panel circuit-canvas-panel">
+                    <div id="circuitGrid" class="circuit-grid"></div>
+                </div>
+
+                <div class="panel">
+                    <div id="studioResultPlaceholder" class="placeholder">
+                        <div class="placeholder-icon">⊞</div>
+                        <h3>Ready to Simulate</h3>
+                        <p>Build your circuit on the wires above and click <strong>Run Circuit</strong> to compute statevectors, amplitudes, and measurement statistics.</p>
+                    </div>
+                    <div id="studioResultContent" hidden>
+                        <div class="result-header-row">
+                            <div>
+                                <h3>Simulation Output</h3>
+                                <p id="studioConventionNote" class="muted-note"></p>
+                            </div>
+                            <div class="header-actions">
+                                <button type="button" class="secondary-button" id="studioSendToVisualizerBtn">◎ View in 3D Visualizer</button>
+                                <button type="button" class="secondary-button" id="studioSendToNoiseBtn">⚡ Analyze Noise</button>
+                            </div>
+                        </div>
+
+                        <div class="result-metrics five-col">
+                            <div class="result-metric"><span>Depth</span><strong id="studioMetricDepth">0</strong></div>
+                            <div class="result-metric"><span>Total Gates</span><strong id="studioMetricTotalGates">0</strong></div>
+                            <div class="result-metric"><span>1-Qubit Gates</span><strong id="studioMetric1QGates">0</strong></div>
+                            <div class="result-metric"><span>2-Qubit Gates</span><strong id="studioMetric2QGates">0</strong></div>
+                            <div class="result-metric"><span>Execution Time</span><strong id="studioMetricExecTime">--</strong></div>
+                        </div>
+
+                        <div class="studio-results-grid">
+                            <div class="chart-panel-inner">
+                                <h4>Exact vs Sampled Measurement Probabilities</h4>
+                                <div class="chart-container"><canvas id="studioProbChart"></canvas></div>
+                            </div>
+                            <div class="table-wrapper">
+                                <h4>Initial &amp; Final Statevector Amplitudes</h4>
+                                <table>
+                                    <thead>
+                                        <tr><th>Basis</th><th>Initial</th><th>Final Amplitude</th><th>|α|</th><th>Prob</th><th>Shots</th></tr>
+                                    </thead>
+                                    <tbody id="studioStatevectorBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="dual-code-grid">
+                            <div><h4>Circuit Diagram</h4><pre id="studioDiagramOutput" class="code-block"></pre></div>
+                            <div><h4>OpenQASM 2.0</h4><pre id="studioQasmOutput" class="code-block"></pre></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 3D STATE VISUALIZER -->
+            <section class="page-section" id="visualizer">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">FEATURE 2 · INTERACTIVE 3D BLOCH SPHERE</p>
+                        <h1>3D Quantum State Visualizer</h1>
+                        <p class="page-description">Drag to rotate, scroll to zoom, Shift+drag to pan. Inspect single-qubit states or reduced qubit states from Circuit Studio.</p>
+                    </div>
+                    <span class="panel-badge" id="visualizerSourceBadge">Sandbox Mode</span>
+                </div>
+
+                <div class="visualizer-grid">
+                    <div class="panel bloch-panel">
+                        <div class="panel-heading">
+                            <div><h3>Bloch Sphere</h3><p id="visualizerQubitTabs">Sandbox Qubit 0</p></div>
+                            <div class="header-actions">
+                                <button type="button" class="mini-btn" id="blochZoomInBtn">+</button>
+                                <button type="button" class="mini-btn" id="blochZoomOutBtn">−</button>
+                                <button type="button" class="mini-btn" id="blochResetViewBtn">Reset View</button>
+                            </div>
+                        </div>
+                        <canvas id="blochCanvas" class="bloch-canvas" aria-label="Interactive 3D Bloch Sphere"></canvas>
+                        <div id="entanglementNotice" class="warning-banner" hidden></div>
+                    </div>
+
+                    <div class="panel bloch-controls-panel">
+                        <h3>Reference Basis States</h3>
+                        <div class="pill-row">
+                            <button type="button" class="pill-button" data-bloch-ref="0">|0⟩</button>
+                            <button type="button" class="pill-button" data-bloch-ref="1">|1⟩</button>
+                            <button type="button" class="pill-button" data-bloch-ref="+">|+⟩</button>
+                            <button type="button" class="pill-button" data-bloch-ref="-">|-⟩</button>
+                            <button type="button" class="pill-button" data-bloch-ref="i+">|i+⟩</button>
+                            <button type="button" class="pill-button" data-bloch-ref="i-">|i-⟩</button>
+                        </div>
+
+                        <h3 style="margin-top:18px;">Apply Gate to Sandbox</h3>
+                        <div class="pill-row">
+                            <button type="button" class="gate-btn" data-bloch-gate="X">X</button>
+                            <button type="button" class="gate-btn" data-bloch-gate="Y">Y</button>
+                            <button type="button" class="gate-btn" data-bloch-gate="Z">Z</button>
+                            <button type="button" class="gate-btn" data-bloch-gate="H">H</button>
+                            <button type="button" class="gate-btn" data-bloch-gate="S">S</button>
+                            <button type="button" class="gate-btn" data-bloch-gate="T">T</button>
+                            <button type="button" class="gate-btn" data-bloch-gate="RX">RX(π/4)</button>
+                            <button type="button" class="gate-btn" data-bloch-gate="RY">RY(π/4)</button>
+                            <button type="button" class="gate-btn" data-bloch-gate="RZ">RZ(π/4)</button>
+                        </div>
+
+                        <h3 style="margin-top:18px;">Multi-Qubit &amp; Entanglement Demos</h3>
+                        <div class="pill-row">
+                            <button type="button" class="pill-button" data-bloch-demo="bell_phi_plus">Bell |Φ+⟩ (2Q)</button>
+                            <button type="button" class="pill-button" data-bloch-demo="bell_psi_minus">Bell |Ψ−⟩ (2Q)</button>
+                            <button type="button" class="pill-button" data-bloch-demo="ghz">GHZ (3Q)</button>
+                            <button type="button" class="pill-button" data-bloch-demo="separable">Separable |+0⟩ (2Q)</button>
+                        </div>
+
+                        <div class="coord-grid">
+                            <div><span>X = ⟨X⟩</span><strong id="blochCoordX">0.0000</strong></div>
+                            <div><span>Y = ⟨Y⟩</span><strong id="blochCoordY">0.0000</strong></div>
+                            <div><span>Z = ⟨Z⟩</span><strong id="blochCoordZ">1.0000</strong></div>
+                            <div><span>Radius |r|</span><strong id="blochRadius">1.0000</strong></div>
+                            <div><span>Polar θ</span><strong id="blochTheta">0.0°</strong></div>
+                            <div><span>Azimuth φ</span><strong id="blochPhi">0.0°</strong></div>
+                            <div><span>Purity Tr(ρ²)</span><strong id="blochPurity">1.0000</strong></div>
                         </div>
                     </div>
                 </div>
 
+                <div class="dashboard-grid" style="margin-top:20px;">
+                    <div class="panel chart-panel">
+                        <div class="panel-heading"><div><h3>Basis State Probabilities</h3><p>Full multi-qubit probability distribution</p></div></div>
+                        <div class="chart-container"><canvas id="visualizerProbChart"></canvas></div>
+                    </div>
+                    <div class="panel table-panel">
+                        <div class="panel-heading"><div><h3>Complex Amplitudes</h3><p>Exact computational basis coefficients</p></div></div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead><tr><th>Basis</th><th>Amplitude</th><th>Probability</th></tr></thead>
+                                <tbody id="visualizerAmplitudes"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </section>
 
-
-            <!-- SIMULATOR -->
-            <section class="page-section" id="simulator">
-
+            <!-- 4. NOISE ANALYZER -->
+            <section class="page-section" id="noise-analyzer">
                 <div class="page-heading">
                     <div>
-                        <p class="eyebrow">QUANTUM EXPERIMENT WORKSPACE</p>
-                        <h1>Quantum Simulator</h1>
-                        <p class="page-description">
-                            Configure quantum error correction experiments and analyze results.
-                        </p>
+                        <p class="eyebrow">FEATURE 3 · QUANTUM CHANNEL ANALYSIS</p>
+                        <h1>Advanced Quantum Noise Analyzer</h1>
+                        <p class="page-description">Simulate exact density-matrix noise channels and compare ideal vs noisy state fidelity and shot distributions.</p>
                     </div>
-                    <span class="panel-badge">SIMULATION ENGINE</span>
+                    <span class="panel-badge" id="noiseSourceLabel">|+⟩ Superposition (1Q)</span>
                 </div>
 
                 <div class="simulator-grid">
-
                     <div class="panel configuration-panel">
-                        <div class="panel-heading">
-                            <div>
-                                <h3>Simulation Configuration</h3>
-                                <p>Set your experiment parameters</p>
-                            </div>
-                            <span class="config-icon">⚙</span>
-                        </div>
-
-                        <form id="simulationForm">
-
+                        <form id="noiseAnalyzeForm">
                             <div class="form-group">
-                                <label for="errorCode">Quantum Error Correction Code</label>
-                                <select id="errorCode" name="errorCode" required>
-                                    <option value="bit_flip">Bit Flip Code (3 Qubits)</option>
-                                    <option value="phase_flip">Phase Flip Code (3 Qubits)</option>
-                                    <option value="shor">Shor Code (9 Qubits)</option>
-                                </select>
-                                <small>Choose the quantum error correction method.</small>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="noiseType">Noise Model</label>
-                                <select id="noiseType" name="noiseType" required>
-                                    <option value="bit_flip">Bit Flip Noise</option>
-                                    <option value="phase_flip">Phase Flip Noise</option>
-                                    <option value="depolarizing">Depolarizing Noise</option>
-                                    <option value="amplitude_damping">Amplitude Damping</option>
+                                <label for="noisePresetSelect">Target Circuit / State</label>
+                                <select id="noisePresetSelect">
+                                    <option value="plus">|+⟩ Superposition (1Q)</option>
+                                    <option value="one">|1⟩ Excited State (1Q)</option>
+                                    <option value="zero">|0⟩ Ground State (1Q)</option>
+                                    <option value="bell">Bell State |Φ+⟩ (2Q)</option>
+                                    <option value="studio">Active Circuit Studio Circuit</option>
                                 </select>
                             </div>
-
+                            <div class="form-group">
+                                <label for="noiseModelSelect">Quantum Noise Channel</label>
+                                <select id="noiseModelSelect">
+                                    <option value="bit_flip">1. Bit Flip (Pauli-X)</option>
+                                    <option value="phase_flip">2. Phase Flip (Pauli-Z)</option>
+                                    <option value="bit_phase_flip">3. Bit-Phase Flip (Pauli-Y)</option>
+                                    <option value="depolarizing" selected>4. Depolarizing Channel</option>
+                                    <option value="amplitude_damping">5. Amplitude Damping (T1)</option>
+                                    <option value="phase_damping">6. Phase Damping (T2)</option>
+                                </select>
+                            </div>
                             <div class="form-group">
                                 <div class="range-heading">
-                                    <label for="probability">Error Probability</label>
-                                    <strong id="probabilityValue">10%</strong>
+                                    <label for="noiseProbSlider">Noise Probability (p / γ / λ)</label>
+                                    <strong id="noiseProbValue">20%</strong>
                                 </div>
-                                <input type="range" id="probability" name="probability"
-                                    min="0" max="0.5" step="0.01" value="0.1">
-                                <div class="range-labels">
-                                    <span>0%</span>
-                                    <span>50%</span>
+                                <input type="range" id="noiseProbSlider" min="0" max="1" step="0.02" value="0.2">
+                            </div>
+                            <div class="form-group">
+                                <div class="range-heading">
+                                    <label>Affected Qubits / Scope</label>
+                                    <div class="pill-row">
+                                        <button type="button" class="mini-btn" id="noiseScopeSingleBtn">Single (q0)</button>
+                                        <button type="button" class="mini-btn" id="noiseScopeAllBtn">All Qubits</button>
+                                    </div>
                                 </div>
+                                <div id="noiseAffectedQubits" class="pill-row" style="margin-top:8px;"></div>
                             </div>
-
                             <div class="form-group">
-                                <label for="shots">Number of Shots</label>
-                                <select id="shots" name="shots">
-                                    <option value="256">256 Shots</option>
-                                    <option value="1024" selected>1024 Shots</option>
-                                    <option value="4096">4096 Shots</option>
-                                    <option value="8192">8192 Shots</option>
+                                <label for="noiseAppMode">Noise Application Model</label>
+                                <select id="noiseAppMode">
+                                    <option value="channel_layer">Single Channel Layer (exact analytical match)</option>
+                                    <option value="gate_level">Gate-Level Noise (applied per 1Q gate)</option>
                                 </select>
-                                <small>Number of circuit executions.</small>
                             </div>
-
                             <div class="form-group">
-                                <label for="targetQubit">Target Qubit</label>
-                                <select id="targetQubit" name="targetQubit">
-                                    <option value="0">Qubit 0</option>
-                                    <option value="1">Qubit 1</option>
-                                    <option value="2">Qubit 2</option>
+                                <label for="noiseShotsSelect">Measurement Shots</label>
+                                <select id="noiseShotsSelect">
+                                    <option value="256">256</option>
+                                    <option value="1024" selected>1024</option>
+                                    <option value="4096">4096</option>
+                                    <option value="8192">8192</option>
                                 </select>
-                                <small id="qubitHelp">Select the qubit to apply noise to.</small>
                             </div>
-
-                            <button type="submit" class="primary-button full-width" id="runSimulation">
-                                <span>⚛</span> Run Simulation
-                            </button>
-
-                            <button type="reset" class="secondary-button full-width" id="resetSimulation">
-                                Reset Configuration
-                            </button>
-
-                            <p id="simulationMessage" class="message" role="status"></p>
-
+                            <div class="form-group checkbox-row">
+                                <label><input type="checkbox" id="noiseEnabledToggle" checked> Enable Noise Channel</label>
+                            </div>
+                            <button type="submit" class="primary-button full-width" id="noiseRunBtn">⚡ Run Noise Analysis</button>
+                            <button type="button" class="secondary-button full-width" id="noiseCompareAllBtn">Compare All 6 Models</button>
                         </form>
                     </div>
 
-
                     <div class="panel result-panel">
-                        <div class="panel-heading">
-                            <div>
-                                <h3>Simulation Results</h3>
-                                <p>Quantum error analysis output</p>
-                            </div>
-                            <span class="result-status" id="resultStatus">WAITING</span>
+                        <div id="noiseResultPlaceholder" class="placeholder">
+                            <div class="placeholder-icon">⚡</div>
+                            <h3>Awaiting Noise Analysis</h3>
+                            <p>Select a quantum state and noise channel, then run analysis to inspect exact density-matrix fidelity and probability shifts.</p>
                         </div>
-
-                        <div id="resultPlaceholder" class="placeholder">
-                            <div class="placeholder-icon">⚛</div>
-                            <h3>Awaiting Simulation</h3>
-                            <p>
-                                Configure your experiment and run a simulation
-                                to see quantum error detection and recovery results.
-                            </p>
+                        <div id="noiseResultContent" hidden>
+                            <div class="result-metrics five-col">
+                                <div class="result-metric"><span>State Fidelity</span><strong id="noiseStateFidelity">--</strong></div>
+                                <div class="result-metric"><span>Error Prob (p)</span><strong id="noiseErrorProbMetric">--</strong></div>
+                                <div class="result-metric"><span>Fidelity Drop</span><strong id="noiseFidelityDrop">--</strong></div>
+                                <div class="result-metric"><span>Purity (Ideal→Noisy)</span><strong id="noisePurityCompare">--</strong></div>
+                                <div class="result-metric"><span>Measurement TVD</span><strong id="noiseTvdMetric">--</strong></div>
+                            </div>
+                            <div class="pill-row" style="margin:12px 0;">
+                                <span class="panel-badge" id="noiseMethodBadge">Exact Density Matrix + Finite-Shot Sampling</span>
+                            </div>
+                            <div class="chart-container" style="height:260px;"><canvas id="noiseCompareChart"></canvas></div>
+                            <div id="noiseEduCard" class="edu-callout"></div>
                         </div>
-
-                        <div id="resultContent" hidden>
-
-                            <div class="result-metrics">
-                                <div class="result-metric">
-                                    <span>Fidelity</span>
-                                    <strong id="resultFidelity">--</strong>
-                                </div>
-                                <div class="result-metric">
-                                    <span>Recovery Success Rate</span>
-                                    <strong id="resultRecovery">--</strong>
-                                </div>
-                                <div class="result-metric">
-                                    <span>Logical Error Rate</span>
-                                    <strong id="resultError">--</strong>
-                                </div>
-                            </div>
-
-                            <div class="result-section">
-                                <h4>Syndrome Summary</h4>
-                                <pre id="syndromeSummary">No data available.</pre>
-                            </div>
-
-                            <div class="result-section">
-                                <h4>Interpretation</h4>
-                                <p id="interpretation">No interpretation available.</p>
-                            </div>
-
-                        </div>
-
                     </div>
-
                 </div>
 
+                <div class="panel" id="noiseMultiComparePanel" hidden style="margin-top:20px;">
+                    <div class="panel-heading"><div><h3>6-Channel Noise Comparison</h3><p>Identical circuit &amp; probability across all 6 Qiskit Aer channels</p></div></div>
+                    <div class="chart-container" style="height:240px;"><canvas id="noiseSweepChart"></canvas></div>
+                    <div class="table-wrapper" style="margin-top:16px;">
+                        <table>
+                            <thead><tr><th>Channel</th><th>State Fidelity</th><th>Noisy Purity</th><th>Measurement TVD</th><th>Exec Time</th></tr></thead>
+                            <tbody id="noiseMultiCompareBody"></tbody>
+                        </table>
+                    </div>
+                </div>
             </section>
 
-
-            <!-- ANALYTICS -->
-            <section class="page-section" id="analytics">
-
+            <!-- 5. ERROR CORRECTION LAB -->
+            <section class="page-section" id="qec-lab">
                 <div class="page-heading">
                     <div>
-                        <p class="eyebrow">PERFORMANCE INSIGHTS</p>
-                        <h1>Analytics</h1>
-                        <p class="page-description">
-                            Analyze simulation outcomes and quantum recovery performance.
-                        </p>
+                        <p class="eyebrow">FEATURE 4 · SYNDROME EXTRACTION &amp; RECOVERY</p>
+                        <h1>Quantum Error Correction Lab</h1>
+                        <p class="page-description">Walk through all 9 QEC stages deterministically or run multi-shot statistical QEC benchmarks including the 9-qubit Shor code.</p>
                     </div>
                 </div>
 
-                <div class="analytics-stats stats-grid">
-
-                    <div class="stat-card">
-                        <span class="stat-label">TOTAL EXPERIMENTS</span>
-                        <h2 id="analyticsTotal">0</h2>
+                <!-- Part A: 9-Stage Deterministic Step Lab -->
+                <div class="panel" style="margin-bottom:22px;">
+                    <div class="panel-heading">
+                        <div><h3>Interactive 9-Stage Repetition Code Lab</h3><p>Inspect encoding, error injection, ancilla syndromes, recovery, and limitations</p></div>
+                        <span class="panel-badge" id="qecLabStepIndicator">Stage 9 / 9</span>
                     </div>
 
-                    <div class="stat-card">
-                        <span class="stat-label">AVERAGE FIDELITY</span>
-                        <h2 id="analyticsFidelity">--</h2>
+                    <form id="qecLabForm" class="inline-form-grid">
+                        <div class="form-group">
+                            <label for="labCodeType">Error Correction Code</label>
+                            <select id="labCodeType">
+                                <option value="bit_flip">3-Qubit Bit-Flip Code</option>
+                                <option value="phase_flip">3-Qubit Phase-Flip Code</option>
+                                <option value="shor">9-Qubit Shor Code</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="labInitialState">Logical State</label>
+                            <select id="labInitialState">
+                                <option value="0">|0⟩</option>
+                                <option value="1">|1⟩</option>
+                                <option value="+" selected>|+⟩</option>
+                                <option value="-">|-⟩</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="labErrorType">Injected Error</label>
+                            <select id="labErrorType">
+                                <option value="none">None</option>
+                                <option value="X" selected>Pauli-X (Bit Flip)</option>
+                                <option value="Z">Pauli-Z (Phase Flip)</option>
+                                <option value="Y">Pauli-Y (Bit+Phase)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="labTargetQubit">Affected Qubit</label>
+                            <select id="labTargetQubit">
+                                <option value="0">data[0]</option>
+                                <option value="1">data[1]</option>
+                                <option value="2">data[2]</option>
+                            </select>
+                        </div>
+                        <div class="form-group checkbox-row">
+                            <label><input type="checkbox" id="labApplyRecovery" checked> Apply Recovery</label>
+                        </div>
+                        <div class="lab-btn-row">
+                            <button type="submit" class="primary-button" id="qecLabRunBtn">🔬 Run 9-Stage QEC Lab</button>
+                            <button type="button" class="secondary-button" id="qecLabSaveBtn">Save Run</button>
+                            <button type="button" class="secondary-button" id="qecLabResetBtn">Reset</button>
+                        </div>
+                    </form>
+
+                    <div id="qecLabPlaceholder" class="placeholder">
+                        <div class="placeholder-icon">⚛</div>
+                        <h3>Configure &amp; Run the 9-Stage Lab</h3>
+                        <p>Try injecting a Pauli-Z error into the Bit-Flip code on |+⟩ to observe a blind-spot failure, then switch to the Phase-Flip code to see it recover at 100% fidelity.</p>
                     </div>
 
-                    <div class="stat-card">
-                        <span class="stat-label">SUCCESSFUL RECOVERY</span>
-                        <h2 id="analyticsRecovery">--</h2>
+                    <div id="qecLabContent" hidden>
+                        <div class="stepper-controls">
+                            <button type="button" class="mini-btn" id="qecLabPrevStep">◀ Previous Stage</button>
+                            <button type="button" class="mini-btn" id="qecLabNextStep">Next Stage ▶</button>
+                        </div>
+                        <div id="qecLabStagesGrid" class="lab-stages-grid"></div>
+                        <div class="warning-banner" id="qecLabLimitations"></div>
+                        <details style="margin-top:12px;">
+                            <summary>View Full QEC Circuit Diagram</summary>
+                            <pre id="qecLabDiagram" class="code-block"></pre>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Part B: Statistical Multi-Shot QEC Simulator -->
+                <div class="simulator-grid">
+                    <div class="panel configuration-panel">
+                        <div class="panel-heading"><div><h3>Statistical QEC Simulator</h3><p>Compare 3-qubit &amp; 9-qubit Shor codes vs unencoded baseline</p></div></div>
+                        <form id="simulationForm">
+                            <div class="form-group">
+                                <label for="errorCode">Error Correction Code</label>
+                                <select id="errorCode">
+                                    <option value="bit_flip">3-Qubit Bit-Flip Code</option>
+                                    <option value="phase_flip">3-Qubit Phase-Flip Code</option>
+                                    <option value="shor">9-Qubit Shor Code</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="initialState">Initial Logical State</label>
+                                <select id="initialState">
+                                    <option value="0">|0⟩</option>
+                                    <option value="1">|1⟩</option>
+                                    <option value="+">|+⟩</option>
+                                    <option value="-">|-⟩</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="noiseType">Noise Model</label>
+                                <select id="noiseType">
+                                    <option value="bit_flip">Bit Flip (X)</option>
+                                    <option value="phase_flip">Phase Flip (Z)</option>
+                                    <option value="bit_phase_flip">Bit-Phase Flip (Y)</option>
+                                    <option value="depolarizing">Depolarizing</option>
+                                    <option value="amplitude_damping">Amplitude Damping</option>
+                                    <option value="phase_damping">Phase Damping</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="noiseScope">Noise Scope</label>
+                                <select id="noiseScope">
+                                    <option value="single">Single Target Qubit</option>
+                                    <option value="all" selected>All Data Qubits</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <div class="range-heading"><label for="probability">Error Probability</label><strong id="probabilityValue">10%</strong></div>
+                                <input type="range" id="probability" min="0" max="0.5" step="0.01" value="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label for="shots">Shots</label>
+                                <select id="shots">
+                                    <option value="256">256</option>
+                                    <option value="1024" selected>1024</option>
+                                    <option value="4096">4096</option>
+                                    <option value="8192">8192</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="targetQubit">Target Qubit</label>
+                                <select id="targetQubit"></select>
+                                <small id="qubitHelp"></small>
+                            </div>
+                            <button type="submit" class="primary-button full-width" id="runSimulation">⚛ Run Statistical QEC Simulation</button>
+                            <button type="reset" class="secondary-button full-width" id="resetSimulation">Reset</button>
+                        </form>
                     </div>
 
-                    <div class="stat-card">
-                        <span class="stat-label">LOGICAL ERROR RATE</span>
-                        <h2 id="analyticsError">--</h2>
+                    <div class="panel result-panel">
+                        <div class="panel-heading"><div><h3>QEC Simulation Output</h3><p>Protected vs unencoded baseline</p></div><span class="result-status" id="resultStatus">WAITING</span></div>
+                        <div id="resultPlaceholder" class="placeholder">
+                            <div class="placeholder-icon">⚛</div>
+                            <h3>Awaiting Statistical Run</h3>
+                            <p>Run the multi-shot QEC simulator to compare protected survival against an unencoded qubit.</p>
+                        </div>
+                        <div id="resultContent" hidden>
+                            <div class="result-metrics five-col">
+                                <div class="result-metric"><span>QEC Fidelity</span><strong id="resultFidelity">--</strong></div>
+                                <div class="result-metric"><span>Unencoded Baseline</span><strong id="resultUnencoded">--</strong></div>
+                                <div class="result-metric"><span>Fidelity Gain</span><strong id="resultGain">--</strong></div>
+                                <div class="result-metric"><span>Recovery Rate</span><strong id="resultRecovery">--</strong></div>
+                                <div class="result-metric"><span>Logical Error Rate</span><strong id="resultError">--</strong></div>
+                            </div>
+                            <p id="interpretation" class="edu-callout"></p>
+                            <div class="chart-container" style="height:200px;"><canvas id="qecSyndromeChart"></canvas></div>
+                            <details style="margin-top:12px;">
+                                <summary>Syndrome Breakdown &amp; Circuit Diagram</summary>
+                                <pre id="syndromeSummary" class="code-block"></pre>
+                                <pre id="qecCircuitDiagram" class="code-block"></pre>
+                            </details>
+                        </div>
                     </div>
+                </div>
+            </section>
 
+            <!-- 6. RELIABILITY ANALYZER -->
+            <section class="page-section" id="reliability">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">FEATURE 5 · CENTRAL RELIABILITY METRICS</p>
+                        <h1>Quantum Reliability Analyzer</h1>
+                        <p class="page-description">Real-time reliability metrics aggregated exclusively from your persisted simulation runs.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><span class="stat-label">EXPERIMENTS</span><h2 id="relTotalExperiments">0</h2><p>Saved runs</p></div>
+                    <div class="stat-card"><span class="stat-label">AVERAGE FIDELITY</span><h2 id="relAvgFidelity">--</h2><p>Overall mean</p></div>
+                    <div class="stat-card"><span class="stat-label">IDEAL VS NOISY</span><h2 id="relIdealFidelity">--</h2><p>Ideal · Noisy: <span id="relNoisyFidelity">--</span></p></div>
+                    <div class="stat-card"><span class="stat-label">NOISE IMPACT / PROB</span><h2 id="relNoiseImpact">--</h2><p>Avg p: <span id="relAvgErrorProb">--</span></p></div>
+                    <div class="stat-card"><span class="stat-label">SUCCESS RATE (≥85%)</span><h2 id="relSuccessRate">--</h2><p>High-fidelity runs</p></div>
+                    <div class="stat-card"><span class="stat-label">QEC RECOVERY RATE</span><h2 id="relQecRecovery">--</h2><p>Error correction mean</p></div>
+                    <div class="stat-card"><span class="stat-label">FAILURE RATE (&lt;50%)</span><h2 id="relFailureRate">--</h2><p>Severe degradation</p></div>
+                    <div class="stat-card"><span class="stat-label">GATE STATS</span><h2 id="relGateStats">--</h2><p>Total (1Q / 2Q)</p></div>
                 </div>
 
                 <div class="analytics-grid">
-
                     <div class="panel chart-panel">
-                        <div class="panel-heading">
-                            <div>
-                                <h3>Fidelity Trend</h3>
-                                <p>Fidelity across recorded simulations</p>
-                            </div>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="fidelityChart"></canvas>
-                        </div>
+                        <div class="panel-heading"><div><h3>Fidelity Trend</h3><p>Chronological fidelity across experiments</p></div></div>
+                        <div class="chart-container"><canvas id="relFidelityTrendChart"></canvas></div>
+                        <div id="relTrendEmpty" class="chart-empty">No experiments recorded yet.</div>
                     </div>
-
                     <div class="panel chart-panel">
-                        <div class="panel-heading">
-                            <div>
-                                <h3>Error Distribution</h3>
-                                <p>Noise models used in experiments</p>
-                            </div>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="noiseChart"></canvas>
-                        </div>
+                        <div class="panel-heading"><div><h3>Fidelity by Noise Model</h3><p>Average fidelity per noise channel</p></div></div>
+                        <div class="chart-container"><canvas id="relNoiseBarChart"></canvas></div>
+                        <div id="relNoiseEmpty" class="chart-empty">No noise statistics recorded yet.</div>
                     </div>
-
                 </div>
 
+                <div class="panel table-panel" style="margin-top:20px;">
+                    <div class="panel-heading"><div><h3>Code &amp; Method Breakdown</h3><p>QEC Fidelity = measurement survival; Noise Analyzer = Uhlmann-Jozsa DensityMatrix fidelity</p></div></div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Code / Preset</th><th>Type</th><th>Runs</th><th>Avg Fidelity</th><th>Avg Unencoded</th><th>Avg QEC Recovery</th></tr></thead>
+                            <tbody id="relCodeStatsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
             </section>
 
-
-            <!-- HISTORY -->
+            <!-- 7. EXPERIMENT HISTORY -->
             <section class="page-section" id="history">
-
                 <div class="page-heading">
                     <div>
-                        <p class="eyebrow">EXPERIMENT RECORDS</p>
-                        <h1>Simulation History</h1>
-                        <p class="page-description">
-                            Review and export your previously recorded experiments.
-                        </p>
+                        <p class="eyebrow">FEATURE 6 · PERSISTENT SQLITE ARCHIVE</p>
+                        <h1>Experiment History &amp; Management</h1>
+                        <p class="page-description">Search, filter, sort, rename, inspect, compare, and export saved quantum experiments.</p>
                     </div>
+                    <div class="header-actions">
+                        <button type="button" class="secondary-button" id="historyCompareSelectedBtn">⇄ Compare Selected</button>
+                        <button type="button" class="secondary-button" id="exportHistory">↓ Export CSV</button>
+                        <button type="button" class="secondary-button" id="exportHistoryJson">↓ Export JSON</button>
+                        <button type="button" class="secondary-button danger-outline-button" id="clearHistory">Clear All</button>
+                    </div>
+                </div>
 
-                    <button class="secondary-button" id="exportHistory">
-                        ↓ Export CSV
-                    </button>
+                <div class="panel history-filters">
+                    <input type="search" id="historySearch" placeholder="Search by name, code, noise, or notes...">
+                    <select id="historyFilterType">
+                        <option value="">All Types</option>
+                        <option value="circuit">Circuit Studio</option>
+                        <option value="noise">Noise Analyzer</option>
+                        <option value="qec">QEC Simulator</option>
+                        <option value="qec_lab">QEC Lab</option>
+                        <option value="playground">Playground</option>
+                    </select>
+                    <select id="historyFilterNoise">
+                        <option value="">All Noise Models</option>
+                        <option value="none">No Noise (Ideal)</option>
+                        <option value="bit_flip">Bit Flip</option>
+                        <option value="phase_flip">Phase Flip</option>
+                        <option value="bit_phase_flip">Bit-Phase Flip</option>
+                        <option value="depolarizing">Depolarizing</option>
+                        <option value="amplitude_damping">Amplitude Damping</option>
+                        <option value="phase_damping">Phase Damping</option>
+                    </select>
+                    <select id="historySort">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="fidelity_desc">Highest Fidelity</option>
+                        <option value="fidelity_asc">Lowest Fidelity</option>
+                    </select>
+                    <button type="button" class="text-button" id="refreshHistory">↻ Refresh</button>
                 </div>
 
                 <div class="panel table-panel">
-
-                    <div class="panel-heading">
-                        <div>
-                            <h3>All Simulations</h3>
-                            <p>Experiment records from your database</p>
-                        </div>
-
-                        <button class="text-button" id="refreshHistory">↻ Refresh</button>
-                    </div>
-
                     <div class="table-wrapper">
                         <table>
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Correction Code</th>
-                                    <th>Noise Model</th>
-                                    <th>Probability</th>
-                                    <th>Shots</th>
-                                    <th>Fidelity</th>
-                                    <th>Date</th>
+                                    <th>Cmp</th><th>ID</th><th>Experiment</th><th>Circuit</th><th>Noise</th><th>Shots</th><th>Fidelity</th><th>Date</th><th>Actions</th>
                                 </tr>
                             </thead>
-
-                            <tbody id="historyBody">
-                                <tr>
-                                    <td colspan="7" class="empty-row">
-                                        No simulations recorded yet.
-                                    </td>
-                                </tr>
-                            </tbody>
+                            <tbody id="historyBody"></tbody>
                         </table>
                     </div>
-
                 </div>
-
             </section>
 
+            <!-- 8. RESOURCE ANALYZER -->
+            <section class="page-section" id="resources">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">FEATURE 7 · CLASSICAL SIMULATOR BENCHMARKING</p>
+                        <h1>Resource Analyzer &amp; Benchmarking</h1>
+                        <p class="page-description">Measured circuit resources, runtime latency, and host memory consumption across your runs.</p>
+                    </div>
+                </div>
 
-            <!-- LEARNING CENTER -->
+                <div class="warning-banner" id="resDisclaimer">Execution time and memory figures are measured classical Qiskit Aer simulator metrics, NOT physical quantum hardware performance.</div>
+
+                <div class="stats-grid" style="margin-top:16px;">
+                    <div class="stat-card"><span class="stat-label">AVG QUBITS</span><h2 id="resAvgQubits">--</h2><p>Max: <span id="resMaxQubits">--</span></p></div>
+                    <div class="stat-card"><span class="stat-label">AVG DEPTH</span><h2 id="resAvgDepth">--</h2><p>Critical path layers</p></div>
+                    <div class="stat-card"><span class="stat-label">AVG EXEC TIME</span><h2 id="resAvgExec">--</h2><p>Ideal / Noisy: <span id="resIdealVsNoisyTime">--</span></p></div>
+                    <div class="stat-card"><span class="stat-label">PEAK PYTHON RSS</span><h2 id="resPeakMem">--</h2><p>Measured process memory</p></div>
+                </div>
+
+                <div class="panel chart-panel" style="margin-bottom:20px;">
+                    <div class="panel-heading"><div><h3>Measured Simulation Execution Time</h3><p>Classical CPU wall time (ms) per saved experiment</p></div><span class="panel-badge">MEASURED</span></div>
+                    <div class="chart-container"><canvas id="resourceTimeChart"></canvas></div>
+                    <div id="resourceChartEmpty" class="chart-empty">Run simulations to measure execution latency.</div>
+                </div>
+
+                <div class="panel" style="margin-bottom:20px;">
+                    <div class="panel-heading"><div><h3>Executed Gate Types Distribution</h3><p>Aggregated across saved circuits and experiments</p></div><span class="panel-badge">MEASURED</span></div>
+                    <div id="resourceGateTypes" class="pill-row"><span class="muted-note">No gate counts recorded yet.</span></div>
+                </div>
+
+                <div class="panel table-panel">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Experiment</th><th>Qubits</th><th>Gates (1Q/2Q)</th><th>Gate Types</th><th>Depth</th><th>Est. State Space</th><th>Shots</th><th>Method</th><th>Measured Time</th><th>Measured RSS</th></tr></thead>
+                            <tbody id="resourcesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. EXPERIMENT PLAYGROUND -->
+            <section class="page-section" id="playground">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">FEATURE 9 · GUIDED HANDS-ON LABS</p>
+                        <h1>Quantum Experiment Playground</h1>
+                        <p class="page-description">Run curated quantum experiments, tweak parameters live, and inspect actual Qiskit output against theoretical expectations.</p>
+                    </div>
+                </div>
+                <div id="playgroundGrid" class="playground-grid"></div>
+            </section>
+
+            <!-- 10. SMART COMPARISON -->
+            <section class="page-section" id="comparison">
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">FEATURE 10 · DIFFERENTIAL EXPERIMENT ANALYSIS</p>
+                        <h1>Smart Experiment Comparison</h1>
+                        <p class="page-description">Compare two saved experiments side by side with automatic assumption comparability warnings.</p>
+                    </div>
+                </div>
+
+                <div class="panel compare-toolbar">
+                    <select id="compareSelectA"></select>
+                    <span class="vs-badge">VS</span>
+                    <select id="compareSelectB"></select>
+                    <button type="button" class="primary-button" id="compareRunBtn">Compare</button>
+                </div>
+
+                <div id="comparisonWarning" class="warning-banner" hidden style="margin-top:16px;"></div>
+
+                <div class="panel table-panel" style="margin-top:16px;">
+                    <div id="comparisonTableWrap" class="table-wrapper"></div>
+                </div>
+
+                <div class="panel chart-panel" style="margin-top:16px;">
+                    <div class="panel-heading"><div><h3>Visual Metric Diff</h3><p>Side-by-side fidelity, noise probability, depth, and gates</p></div></div>
+                    <div class="chart-container"><canvas id="comparisonChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- 11. LEARNING HUB -->
             <section class="page-section" id="learning">
-
                 <div class="page-heading">
                     <div>
-                        <p class="eyebrow">QUANTUM KNOWLEDGE HUB</p>
-                        <h1>Learning Center</h1>
-                        <p class="page-description">
-                            Understand the science behind quantum errors and correction.
-                        </p>
+                        <p class="eyebrow">FEATURE 8 · 20 TOPICS, DOCS &amp; GLOSSARY</p>
+                        <h1>Quantum Learning Hub</h1>
+                        <p class="page-description">Beginner-friendly yet scientifically accurate quantum computing curriculum, Q-Guard internal docs, and searchable glossary.</p>
                     </div>
                 </div>
 
-                <div class="learning-grid">
-
-                    <article class="panel learning-card">
-                        <div class="learning-icon">⚛</div>
-                        <h3>What is a Qubit?</h3>
-                        <p>
-                            A quantum bit is the fundamental unit of quantum information.
-                            Unlike a classical bit, it can exist in a superposition of
-                            the states |0⟩ and |1⟩.
-                        </p>
-                    </article>
-
-                    <article class="panel learning-card">
-                        <div class="learning-icon">⚠</div>
-                        <h3>Quantum Noise</h3>
-                        <p>
-                            Quantum noise is unwanted disturbance in a quantum system.
-                            It can change quantum states and damage stored information.
-                        </p>
-                    </article>
-
-                    <article class="panel learning-card">
-                        <div class="learning-icon">↔</div>
-                        <h3>Bit Flip Error</h3>
-                        <p>
-                            A bit flip error changes the computational basis state
-                            |0⟩ into |1⟩ or |1⟩ into |0⟩.
-                        </p>
-                    </article>
-
-                    <article class="panel learning-card">
-                        <div class="learning-icon">◈</div>
-                        <h3>Phase Flip Error</h3>
-                        <p>
-                            A phase flip error changes the relative phase of a quantum
-                            state without necessarily changing its computational value.
-                        </p>
-                    </article>
-
-                    <article class="panel learning-card">
-                        <div class="learning-icon">⌁</div>
-                        <h3>Error Syndromes</h3>
-                        <p>
-                            Syndrome measurements provide information about errors
-                            without directly measuring the encoded logical information.
-                        </p>
-                    </article>
-
-                    <article class="panel learning-card">
-                        <div class="learning-icon">✧</div>
-                        <h3>Quantum Recovery</h3>
-                        <p>
-                            Recovery operations use syndrome information to correct
-                            detectable errors and protect encoded quantum information.
-                        </p>
-                    </article>
-
-                </div>
-
-                <div class="panel code-info-panel">
-                    <h3>Quantum Error Correction Codes</h3>
-
-                    <div class="code-info-grid">
-                        <div>
-                            <h4>Bit Flip Code</h4>
-                            <p>Uses 3 physical qubits to detect and correct bit flip errors.</p>
-                        </div>
-
-                        <div>
-                            <h4>Phase Flip Code</h4>
-                            <p>Uses 3 physical qubits to protect against phase flip errors.</p>
-                        </div>
-
-                        <div>
-                            <h4>Shor Code</h4>
-                            <p>Uses 9 physical qubits to protect against arbitrary single-qubit errors.</p>
-                        </div>
+                <div class="panel learning-toolbar">
+                    <div class="pill-row">
+                        <button type="button" class="pill-button active" data-learning-tab="topics">20 Core Topics</button>
+                        <button type="button" class="pill-button" data-learning-tab="docs">Q-Guard Feature Docs</button>
+                        <button type="button" class="pill-button" data-learning-tab="glossary">Interactive Glossary</button>
                     </div>
+                    <input type="search" id="learningSearch" placeholder="Filter topics or glossary terms...">
                 </div>
 
+                <div data-learning-panel="topics" class="learning-hub-layout">
+                    <div class="panel topic-sidebar" id="learningTopicList"></div>
+                    <div class="panel topic-detail" id="learningTopicDetail"></div>
+                </div>
+
+                <div data-learning-panel="docs" hidden>
+                    <div id="featureDocsGrid" class="playground-grid"></div>
+                </div>
+
+                <div data-learning-panel="glossary" hidden>
+                    <div class="panel"><div id="glossaryGrid" class="glossary-grid"></div></div>
+                </div>
             </section>
 
-
-            <!-- ABOUT -->
-            <section class="page-section" id="about">
-
+            <!-- 12. SETTINGS & SYSTEM STATUS -->
+            <section class="page-section" id="settings">
                 <div class="page-heading">
                     <div>
-                        <p class="eyebrow">ABOUT THE PROJECT</p>
-                        <h1>About Q-Guard</h1>
-                        <p class="page-description">
-                            A hybrid quantum error detection and recovery simulation platform.
-                        </p>
+                        <p class="eyebrow">FEATURE 11 · DIAGNOSTICS &amp; PREFERENCES</p>
+                        <h1>Settings &amp; System Status</h1>
+                        <p class="page-description">Inspect live service health checks, engine capabilities, and persistent user preferences.</p>
                     </div>
+                    <button type="button" class="secondary-button" id="settingsRefreshStatusBtn">↻ Refresh Status</button>
                 </div>
 
-                <div class="panel about-panel">
-                    <div class="about-logo">Q</div>
-                    <h2>Q-Guard</h2>
-                    <p class="about-subtitle">Quantum Error Detection & Recovery Simulator</p>
-
-                    <p>
-                        Q-Guard is an educational and experimental platform designed
-                        to demonstrate how quantum error correction works. It combines
-                        a web-based interface, a backend service and a quantum simulation
-                        engine to explore quantum noise, error syndromes and recovery.
-                    </p>
-
-                    <div class="about-features">
-                        <div>⚛ Quantum Circuit Simulation</div>
-                        <div>◈ Noise Model Analysis</div>
-                        <div>✓ Error Detection & Recovery</div>
-                        <div>▥ Performance Analytics</div>
-                    </div>
-
-                    <p class="version-label">PROJECT VERSION 1.0.0</p>
+                <div class="stats-grid">
+                    <div class="stat-card"><span class="stat-label">FRONTEND UI</span><div style="margin-top:12px;"><span id="sysFrontendStatus" class="status-pill ok">Online</span></div><p id="sysFrontendOrigin" style="margin-top:8px;"></p></div>
+                    <div class="stat-card"><span class="stat-label">NODE BACKEND</span><div style="margin-top:12px;"><span id="sysBackendStatus" class="status-pill">Checking...</span></div></div>
+                    <div class="stat-card"><span class="stat-label">PYTHON QISKIT ENGINE</span><div style="margin-top:12px;"><span id="sysPythonStatus" class="status-pill">Checking...</span></div></div>
+                    <div class="stat-card"><span class="stat-label">DATABASE</span><div style="margin-top:12px;"><span id="sysDbStatus" class="status-pill">Checking...</span></div><p style="margin-top:8px;">App v<span id="sysAppVersion">2.0.0</span></p></div>
                 </div>
 
+                <div class="simulator-grid">
+                    <div class="panel">
+                        <h3>Preferences</h3>
+                        <form id="settingsForm" style="margin-top:14px;">
+                            <div class="form-group">
+                                <label for="settingTheme">Theme</label>
+                                <select id="settingTheme">
+                                    <option value="dark">Quantum Dark</option>
+                                    <option value="light">Laboratory Light</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingDefaultShots">Default Shots</label>
+                                <select id="settingDefaultShots">
+                                    <option value="256">256</option>
+                                    <option value="1024">1024</option>
+                                    <option value="4096">4096</option>
+                                    <option value="8192">8192</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingDefaultQubits">Default Studio Qubits</label>
+                                <select id="settingDefaultQubits">
+                                    <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                                </select>
+                            </div>
+                            <div class="form-group checkbox-row">
+                                <label><input type="checkbox" id="settingAutoSave" checked> Auto-save simulations to SQLite History</label>
+                            </div>
+                            <div class="lab-btn-row">
+                                <button type="submit" class="primary-button">Save Preferences</button>
+                                <button type="button" class="secondary-button" id="settingsResetBtn">Reset Preferences</button>
+                                <button type="button" class="secondary-button danger-outline-button" id="settingsClearHistoryBtn">Clear All History</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <h3>Supported Engine Capabilities</h3>
+                        <div id="sysCapabilitiesList" class="capabilities-box">Loading engine capabilities...</div>
+                    </div>
+                </div>
             </section>
 
-
-            <!-- FOOTER -->
             <footer class="footer">
                 <span>Q-Guard © 2026</span>
-                <span>Quantum Error Detection & Recovery Simulator</span>
+                <span>Quantum Computing Simulation, Visualization &amp; Reliability Analysis Platform</span>
             </footer>
-
         </div>
-
     </main>
-
 </div>
 
+<!-- EXPERIMENT DETAIL MODAL -->
+<div class="modal-backdrop" id="experimentDetailModal" hidden role="dialog" aria-modal="true" aria-labelledby="expModalTitle">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="expModalTitle">Experiment Details</h3>
+            <button type="button" class="mini-btn" id="closeExpModal" aria-label="Close modal">✕</button>
+        </div>
+        <div id="expModalBody" class="modal-body"></div>
+    </div>
+</div>
+
+<!-- OPENQASM IMPORT MODAL -->
+<div class="modal-backdrop" id="qasmImportModal" hidden role="dialog" aria-modal="true" aria-labelledby="qasmModalTitle">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="qasmModalTitle">Import OpenQASM 2.0 Circuit</h3>
+            <button type="button" class="mini-btn" id="closeQasmModal" aria-label="Close modal">✕</button>
+        </div>
+        <div class="modal-body">
+            <p class="muted-note" style="margin-bottom:10px;">Paste valid OpenQASM 2.0 code (1–5 qubits, supported gates: i, x, y, z, h, s, t, rx, ry, rz, cx, cz, swap).</p>
+            <textarea id="qasmImportTextarea" rows="8" placeholder="OPENQASM 2.0;&#10;include &quot;qelib1.inc&quot;;&#10;qreg q[2];&#10;h q[0];&#10;cx q[0],q[1];"></textarea>
+            <div style="margin-top:12px; text-align:right;">
+                <button type="button" class="primary-button" id="studioImportConfirmBtn">Import Circuit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ACCOUNT / WORKSPACE MODAL -->
+<div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card" style="width:min(460px, 100%);">
+        <div class="modal-header">
+            <h3 id="authModalTitle">Workspace &amp; Account</h3>
+            <button type="button" class="mini-btn" id="closeAuthModal" aria-label="Close modal">✕</button>
+        </div>
+        <div class="modal-body">
+            <p class="muted-note" id="authWorkspaceDesc" style="margin-bottom:14px;">Your experiments are isolated to your browser workspace automatically. Sign in or create an optional account to sync your private history across devices.</p>
+            <div id="authLoggedInView" hidden>
+                <div class="edu-callout" style="margin-top:0; margin-bottom:14px;">
+                    <h4 id="authUserDisplay">Signed in</h4>
+                    <p id="authUserEmail"></p>
+                </div>
+                <button type="button" class="secondary-button full-width" id="authLogoutBtn">Sign Out to New Guest Workspace</button>
+            </div>
+            <div id="authFormsView">
+                <div class="pill-row" style="margin-bottom:14px;">
+                    <button type="button" class="pill-button active" data-auth-tab="login">Sign In</button>
+                    <button type="button" class="pill-button" data-auth-tab="register">Create Account</button>
+                </div>
+                <form id="authLoginForm">
+                    <div class="form-group">
+                        <label for="authLoginEmail">Email</label>
+                        <input type="email" id="authLoginEmail" required placeholder="researcher@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="authLoginPassword">Password</label>
+                        <input type="password" id="authLoginPassword" required minlength="8" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="primary-button full-width">Sign In</button>
+                </form>
+                <form id="authRegisterForm" hidden>
+                    <div class="form-group">
+                        <label for="authRegName">Display Name</label>
+                        <input type="text" id="authRegName" maxlength="80" placeholder="Quantum Researcher">
+                    </div>
+                    <div class="form-group">
+                        <label for="authRegEmail">Email</label>
+                        <input type="email" id="authRegEmail" required placeholder="researcher@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="authRegPassword">Password (min 8 chars)</label>
+                        <input type="password" id="authRegPassword" required minlength="8" placeholder="At least 8 characters">
+                    </div>
+                    <button type="submit" class="primary-button full-width">Create Account &amp; Save Guest History</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- NOTIFICATION -->
 <div class="notification" id="notification" role="status" aria-live="polite">
     <span id="notificationIcon">✓</span>
-    <span id="notificationText">Notification</span>
+    <span id="notificationText">Ready</span>
 </div>
 
-
-<!-- JAVASCRIPT -->
-<script src="script.js"></script>
-
+<script type="module" src="js/app.js"></script>
 </body>
 </html>
-
-

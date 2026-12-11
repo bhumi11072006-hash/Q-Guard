@@ -846,32 +846,29 @@ async function loadDashboard() {
 
 
 function updateDashboardStatistics(data) {
-
     if (!data || typeof data !== "object") return;
 
+    const stats = data.stats || data;
+
     const total = getNumber(
-        data.totalSimulations,
-        data.total_simulations,
-        data.total
+        stats.totalSimulations,
+        stats.total_simulations,
+        stats.total
     );
 
     const fidelity = getNumber(
-        data.averageFidelity,
-        data.average_fidelity
+        stats.averageFidelity,
+        stats.average_fidelity
     );
 
     const recovery = getNumber(
-        data.recoveryRate,
-        data.recovery_rate,
-        data.averageRecovery,
-        data.average_recovery
+        stats.recoveryRate,
+        stats.recovery_rate
     );
 
     const logicalError = getNumber(
-        data.logicalErrorRate,
-        data.logical_error_rate,
-        data.averageLogicalErrorRate,
-        data.average_logical_error_rate
+        stats.logicalErrorRate,
+        stats.logical_error_rate
     );
 
     if (total !== null) {
@@ -890,6 +887,7 @@ function updateDashboardStatistics(data) {
         $("logicalErrorRate").textContent = formatPercentage(logicalError);
     }
 }
+
 
 
 function renderRecentActivity(items) {
@@ -1103,33 +1101,34 @@ async function loadAnalytics() {
 
 
 function updateAnalyticsStatistics(data) {
-
     if (!data || typeof data !== "object") return;
 
+    const stats = data.summary || data;
+
     const total = getNumber(
-        data.totalSimulations,
-        data.total_simulations,
-        data.total
+        stats.totalSimulations,
+        stats.total_simulations,
+        stats.total
     );
 
     const fidelity = getNumber(
-        data.averageFidelity,
-        data.average_fidelity
+        stats.averageFidelity,
+        stats.average_fidelity
     );
 
     const recovery = getNumber(
-        data.recoveryRate,
-        data.recovery_rate,
-        data.averageRecovery,
-        data.average_recovery
+        stats.recoveryRate,
+        stats.recovery_rate
     );
 
     const logicalError = getNumber(
-        data.logicalErrorRate,
-        data.logical_error_rate
+        stats.logicalErrorRate,
+        stats.logical_error_rate
     );
 
-    if (total !== null) $("analyticsTotal").textContent = total;
+    if (total !== null) {
+        $("analyticsTotal").textContent = total;
+    }
 
     if (fidelity !== null) {
         $("analyticsFidelity").textContent = formatPercentage(fidelity);
@@ -1265,7 +1264,7 @@ function renderHistory(items) {
 
         body.innerHTML = `
             <tr>
-                <td colspan="7" class="empty-row">
+                <td colspan="8" class="empty-row">
                     No simulations recorded yet.
                 </td>
             </tr>
@@ -1307,10 +1306,58 @@ function renderHistory(items) {
                 <td>${shots}</td>
                 <td>${escapeHTML(fidelity)}</td>
                 <td>${date}</td>
+                <td>
+                    <button class="history-delete-button" data-delete-id="${id}" aria-label="Delete simulation ${id}" title="Delete this simulation">Delete</button>
+                </td>
             </tr>
         `;
 
     }).join("");
+}
+
+
+async function deleteSimulationRecord(id) {
+    if (!window.confirm(`Delete simulation #${id}? This cannot be undone.`)) return;
+
+    try {
+        await apiRequest(`${API_ENDPOINTS.simulations}/${encodeURIComponent(id)}`, {
+            method: "DELETE"
+        });
+
+        showNotification(`Simulation #${id} deleted.`);
+        await refreshHistoryViews();
+    } catch (error) {
+        showNotification(error.message || "Unable to delete simulation.", "error");
+    }
+}
+
+async function clearAllSimulationHistory() {
+    if (!simulationHistory.length) {
+        showNotification("There is no history to clear.", "warning");
+        return;
+    }
+
+    const confirmed = window.confirm(
+        `Delete all ${simulationHistory.length} saved simulations? This action cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    const button = $("clearHistory");
+    if (button) button.disabled = true;
+
+    try {
+        const result = await apiRequest(API_ENDPOINTS.simulations, { method: "DELETE" });
+        showNotification(`History cleared (${result.deletedCount ?? simulationHistory.length} records).`);
+        await refreshHistoryViews();
+    } catch (error) {
+        showNotification(error.message || "Unable to clear history.", "error");
+    } finally {
+        if (button) button.disabled = false;
+    }
+}
+
+async function refreshHistoryViews() {
+    await Promise.all([loadHistory(), loadDashboard(), loadAnalytics()]);
 }
 
 
@@ -1416,6 +1463,13 @@ function initializeEventListeners() {
         "click",
         exportHistoryCSV
     );
+
+    $("clearHistory")?.addEventListener("click", clearAllSimulationHistory);
+
+    $("historyBody")?.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-delete-id]");
+        if (button) deleteSimulationRecord(button.dataset.deleteId);
+    });
 
     $("refreshHistory")?.addEventListener(
         "click",

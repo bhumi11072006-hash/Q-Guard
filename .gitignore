@@ -17,6 +17,13 @@ tempCodeRunnerFile.py
 
 # Database
 backend/database/*.db
+backend/database/*.db-*
+
+# Runtime logs
+.logs/
+
+# Final delivery archive
+Q-Guard-Final.zip
 
 # macOS
 .DS_Store
